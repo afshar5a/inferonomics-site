@@ -6,13 +6,21 @@ const About = () => (
       </h2>
       <div className="space-y-5 text-muted-foreground leading-relaxed text-center">
         <p>
-          Inferonomics is an independent modeling initiative exploring the economics of AI system architecture. It provides tools and frameworks for reasoning about cost, margin, and viability before committing to production-scale infrastructure.
+          Inferonomics is an independent research and computational modeling initiative created by Afshar Sanam as part of Afshar Sanam AI Lab.
         </p>
         <p>
-          The project was built as personal research and experimentation — developed entirely outside any professional responsibilities. No confidential or employer data was used in its creation.
+          It explores the relationship between AI systems architecture and economic viability, enabling engineering and product leaders to evaluate inference costs, unit economics, break-even thresholds, and margin resilience before committing to production-scale infrastructure.
         </p>
+        <p>
+          The simulator connects architectural decisions and usage assumptions with economic outcomes through transparent, deterministic computational models.
+        </p>
+        <p className="text-foreground"><strong>Creator:</strong> Afshar Sanam<br /><strong>Research initiative:</strong> Afshar Sanam AI Lab</p>
+        <div className="flex flex-wrap justify-center gap-5 text-sm">
+          <a className="text-primary hover:underline" href="https://afsharsanamailab.com">Research Lab</a>
+          <a className="text-primary hover:underline" href="https://github.com/afshar5a/inferonomics">Source Code</a>
+        </div>
         <p className="text-sm border-t border-border pt-5 text-muted-foreground/80">
-          This is a research tool, not a commercial product. Models are simplified representations and should inform — not replace — thorough analysis and experimentation.
+          Inferonomics is developed independently for research and experimentation. Its models are simplified representations intended to support architectural and economic decision-making. No confidential or proprietary employer information is used.
         </p>
       </div>
     </div>
