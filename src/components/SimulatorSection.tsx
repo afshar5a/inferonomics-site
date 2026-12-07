@@ -3,7 +3,7 @@ const steps = [
     number: "1",
     title: "Choose a scenario",
     description:
-      "Select an architecture pattern and set your baseline assumptions.",
+      "Set baseline usage, token budgets and pricing assumptions.",
   },
   {
     number: "2",
@@ -51,6 +51,10 @@ const SimulatorSection = () => (
         </div>
       </div>
 
+      <div className="flex flex-wrap justify-center gap-5 mb-6 text-sm">
+        <a href="https://inferonomics.streamlit.app/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Open simulator in a new tab</a>
+        <a href="https://github.com/afshar5a/inferonomics" className="text-primary hover:underline">View source code</a>
+      </div>
       <div className="rounded-lg overflow-hidden border border-border bg-background">
         <div className="aspect-[16/10] md:aspect-[16/9]">
           <iframe
