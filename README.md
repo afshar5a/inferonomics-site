@@ -1,43 +1,43 @@
-# Inferonomics site
+# Inferonomics — Web Experience
 
-This repository is a standard **Vite + React + Tailwind** static site configured for **GitHub Pages deployment with a custom domain**.
+**Creator:** [Afshar Sanam](https://github.com/afshar5a)  
+**Research initiative:** Afshar Sanam AI Lab
 
-## What is included
+This repository contains the public web experience for Inferonomics, an independent research initiative exploring the economics of AI system architecture. It introduces the research framework, illustrative case study and simulator access for reasoning about cost and viability before scaling.
 
-- Standard Vite/React/Tailwind codebase
-- GitHub Pages workflow at `.github/workflows/deploy.yml`
-- `.nojekyll` marker for static hosting
-- Simple `404.html` redirect to `/`
-- `GITHUB_PAGES_SETUP.md` with exact GitHub and DNS steps
+## Purpose
 
-## Local development
+The site presents decision-support concepts covering:
+
+- Inference cost and unit economics
+- Margin sensitivity and break-even thresholds
+- Caching, routing and retrieval economics
+- Architecture trade-offs at scale
+
+## Related Project
+
+The Python-based economic simulation engine is maintained separately in [inferonomics](https://github.com/afshar5a/inferonomics).
+
+## Tech Stack
+
+React · TypeScript · Vite · Tailwind CSS
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Production build
+## Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Publish on GitHub Pages
+## Deployment
 
-1. Push this repo to GitHub
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**
-3. Add your domain in **Settings → Pages → Custom domain**
-4. Update DNS with your registrar
-5. Wait for the workflow to deploy
-6. Enable **Enforce HTTPS** when GitHub makes it available
+The repository is configured for GitHub Pages deployment using GitHub Actions and a custom domain. See [GITHUB_PAGES_SETUP.md](GITHUB_PAGES_SETUP.md) for configuration instructions and [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for migration details.
 
-See `GITHUB_PAGES_SETUP.md` for the exact values.
-
-## Before launch
-
-- Update metadata in `index.html`
-- Update contact details in `src/components/Footer.tsx`
-- Update your simulator/embed section in `src/components/SimulatorSection.tsx`
-- Replace any placeholder domain values with your real domain
+This website forms part of the independent Inferonomics research initiative.
