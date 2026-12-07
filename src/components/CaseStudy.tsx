@@ -12,29 +12,34 @@ const CaseStudy = () => (
 
       <div className="rounded-lg border border-border bg-card overflow-hidden">
         <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-          {/* Assumptions */}
           <div className="p-8">
             <h3 className="font-display text-xl text-card-foreground mb-4">Assumptions</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex gap-2"><span className="text-primary">•</span>10,000 support queries per day</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>RAG retrieval over 50K document chunks</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Average prompt: 1,200 tokens input, 400 output</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Target margin: 40% on $0.12 per-ticket SLA</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Caching hit-rate assumption: 35%</li>
+              <li>300,000 support queries per month (10,000/day over 30 days)</li>
+              <li>1,200 total input tokens and 400 output tokens per effective request</li>
+              <li>Standard pricing preset: $0.001 / 1K input tokens; $0.003 / 1K output tokens</li>
+              <li>$0.0005 overhead per effective request</li>
+              <li>Assumed revenue: $0.12 per query</li>
+              <li>Cache hit rate: 35% compared with no caching</li>
             </ul>
           </div>
-
-          {/* Outcomes */}
           <div className="p-8">
-            <h3 className="font-display text-xl text-card-foreground mb-4">Model Outcomes</h3>
+            <h3 className="font-display text-xl text-card-foreground mb-4">Modeled Outcomes</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex gap-2"><span className="text-primary">•</span>Break-even at 6,200 queries/day without caching</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Caching drops break-even to 4,100 queries/day</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Margin turns negative above 1,800 tokens input</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Routing layer adds 8% cost but enables model tiering</li>
-              <li className="flex gap-2"><span className="text-primary">•</span>Retrieval depth beyond top-8 has diminishing returns</li>
+              <li>Monthly modeled cost without caching: <strong>$870.00</strong></li>
+              <li>Monthly modeled cost with 35% caching: <strong>$565.50</strong></li>
+              <li>Monthly modeled savings: <strong>$304.50 (35%)</strong></li>
+              <li>Annual modeled savings: <strong>$3,654</strong>, assuming constant usage and pricing</li>
+              <li>Cost per effective request: <strong>$0.0029</strong> in both scenarios</li>
             </ul>
           </div>
+        </div>
+        <div className="border-t border-border p-8 space-y-4">
+          <h3 className="font-display text-xl text-card-foreground">Reproduce the scenario</h3>
+          <p className="text-sm text-muted-foreground">Set 10,000 monthly active users, 30 requests per user and $3.60 monthly revenue per user. Set total input tokens to 1,200 (including retrieval and context), output tokens to 400, Standard pricing, overhead to $0.0005, and compare cache hit rates of 0% and 35%. Set growth to zero for the annual comparison.</p>
+          <p className="text-sm text-muted-foreground">Effective requests = total requests × (1 − cache hit rate). Modeled cost = effective requests × [(input tokens / 1,000 × input price) + (output tokens / 1,000 × output price) + overhead].</p>
+          <p className="text-xs text-muted-foreground">Illustrative simulation, not measured production results or live provider pricing. Fixed infrastructure, cache-serving costs, personnel and other expenses are excluded. The current variable-cost model does not imply a volume-based break-even point under constant per-query pricing.</p>
+          <a href="#simulator" className="text-sm text-primary hover:underline">Try these assumptions in the simulator</a>
         </div>
       </div>
     </div>
